@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>VelocityRent | Premium Car Rental</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ======================== NAVBAR ======================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <div class="logo">
+        <i class="fas fa-car-side"></i>
+        <span>Velocity<span class="highlight">Rent</span></span>
+      </div>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="nav-link">Home</a></li>
+          <li><a href="#cars" class="nav-link">Cars</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+          <li class="auth-nav" id="authNav">
+            <a href="#" id="loginRegisterBtn" class="btn-outline-light">Login / Register</a>
+          </li>
+        </ul>
+        <div class="user-greeting" id="userGreeting" style="display: none;">
+          <span id="userNameDisplay"></span>
+          <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+        <div class="mobile-menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======================== HERO SECTION ======================== -->
+  <section id="home" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Drive your dream, <br>anywhere you desire</h1>
+      <p>Unbeatable rates • Luxury & Economy fleet • 24/7 support</p>
+      <a href="#cars" class="btn-primary hero-btn">Book Now <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </section>
+
+  <!-- ======================== CAR LISTING SECTION (6 cars) ======================== -->
+  <section id="cars" class="cars-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Premium Fleet</h2>
+        <p>Choose from a wide range of vehicles for any occasion</p>
+      </div>
+      <div class="cars-grid" id="carsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ======================== BOOKING FORM SECTION ======================== -->
+  <section id="booking" class="booking-section">
+    <div class="container">
+      <div class="booking-wrapper">
+        <div class="booking-info">
+          <h3><i class="fas fa-calendar-check"></i> Reserve your ride</h3>
+          <p>Only registered users can book. Login to enjoy seamless rentals!</p>
+        </div>
+        <form id="bookingForm" class="booking-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name <span>*</span></label>
+              <input type="text" id="bookingName" placeholder="John Doe" required>
+              <small class="error-msg" id="nameError"></small>
+            </div>
+            <div class="form-group">
+              <label>Phone Number <span>*</span></label>
+              <input type="tel" id="bookingPhone" placeholder="+91 1234567890" required>
+              <small class="error-msg" id="phoneError"></small>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Select Car <span>*</span></label>
+              <select id="bookingCar" required></select>
+              <small class="error-msg" id="carError"></small>
+            </div>
+            <div class="form-group">
+              <label>Pickup Date <span>*</span></label>
+              <input type="date" id="pickupDate" required>
+              <small class="error-msg" id="pickupError"></small>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Return Date <span>*</span></label>
+              <input type="date" id="returnDate" required>
+              <small class="error-msg" id="returnError"></small>
+            </div>
+            <div class="form-group total-price-group">
+              <label>Total Price</label>
+              <div class="total-price-display" id="totalPriceDisplay">₹0</div>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary btn-full" id="bookSubmitBtn">Rent Now</button>
+          <div id="bookingMessage" class="booking-message"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== ABOUT SECTION ======================== -->
+  <section id="about" class="about-section">
+    <div class="container about-container">
+      <div class="about-text">
+        <h2>About VelocityRent</h2>
+        <p>Founded in 2020, VelocityRent redefines car rental with transparency, quality, and simplicity. Whether you need a compact car for city trips or a luxury SUV for a weekend getaway, our curated fleet ensures premium comfort. All vehicles are sanitized, fully insured, and equipped with modern tech.</p>
+        <p><i class="fas fa-check-circle"></i> 500+ happy customers &nbsp;|&nbsp; <i class="fas fa-shield-alt"></i> 24/7 roadside assistance</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card"><i class="fas fa-car"></i><h3>40+</h3><p>Vehicles</p></div>
+        <div class="stat-card"><i class="fas fa-map-marker-alt"></i><h3>12</h3><p>Locations</p></div>
+        <div class="stat-card"><i class="fas fa-star"></i><h3>4.9</h3><p>Rating</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== CONTACT SECTION ======================== -->
+  <section id="contact" class="contact-section">
+    <div class="container contact-container">
+      <h2>Get in Touch</h2>
+      <div class="contact-details">
+        <div class="contact-item"><i class="fas fa-envelope"></i> support@velocityrent.com</div>
+        <div class="contact-item"><i class="fas fa-phone-alt"></i>  +91 1234567890</div>
+        <div class="contact-item"><i class="fas fa-map-pin"></i> Road-32,Banglore, Karnataka</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+      <p class="copyright">&copy; 2025 VelocityRent. Drive with style. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- MODAL: Login / Register (popup) -->
+  <div id="authModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <div class="auth-tabs">
+        <button class="tab-btn active" id="loginTabBtn">Login</button>
+        <button class="tab-btn" id="registerTabBtn">Register</button>
+      </div>
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form active-form">
+        <h3>Welcome Back</h3>
+        <div class="form-group">
+          <input type="email" id="loginEmail" placeholder="Email address" required>
+        </div>
+        <div class="form-group">
+          <input type="password" id="loginPassword" placeholder="Password" required>
+        </div>
+        <button type="submit" class="btn-primary btn-full">Login</button>
+        <div class="auth-message" id="loginMessage"></div>
+      </form>
+      <!-- Register Form -->
+      <form id="registerForm" class="auth-form">
+        <h3>Create Account</h3>
+        <div class="form-group">
+          <input type="text" id="regName" placeholder="Full Name" required>
+        </div>
+        <div class="form-group">
+          <input type="email" id="regEmail" placeholder="Email address" required>
+        </div>
+        <div class="form-group">
+          <input type="password" id="regPassword" placeholder="Password (min 4 chars)" required>
+        </div>
+        <button type="submit" class="btn-primary btn-full">Register</button>
+        <div class="auth-message" id="registerMessage"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
